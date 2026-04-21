@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>عيد ميلاد وئام</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  color: white;
+  text-align: center;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+h1 {
+  margin-top: 100px;
+  color: gold;
+}
+
+button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  background: gold;
+  cursor: pointer;
+}
+
+#msg {
+  display: none;
+  font-size: 35px;
+  margin-top: 20px;
+  color: cyan;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 40px;
+  animation: up 5s linear forwards;
+}
+
+@keyframes up {
+  to { transform: translateY(-110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎉 عيد ميلاد سعيد وئام 🎉</h1>
+
+<button onclick="start()">اضغط هنا</button>
+
+<div id="msg">🎂 كل عام وأنت بخير 🎂</div>
+
+<script>
+function start(){
+  document.getElementById("msg").style.display = "block";
+
+  for(let i=0;i<20;i++){
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.innerHTML = "🎈";
+    b.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
